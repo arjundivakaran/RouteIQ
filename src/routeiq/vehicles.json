@@ -1,0 +1,61 @@
+{
+  "Compact hatchback": {},
+  "Sedan": {
+    "width": 1.81,
+    "height": 1.47,
+    "mass": 1500,
+    "length": 4.55,
+    "clearance": 0.15
+  },
+  "Compact SUV": {
+    "width": 1.83,
+    "height": 1.65,
+    "mass": 1570,
+    "clearance": 0.2
+  },
+  "Full-size SUV": {
+    "width": 1.98,
+    "height": 1.9,
+    "mass": 2200,
+    "length": 4.9,
+    "turning_radius": 6.1
+  },
+  "Electric hatchback": {
+    "battery": 25,
+    "mass": 1450,
+    "consumption": 0.14,
+    "charge_kw": 35
+  },
+  "Electric SUV": {
+    "battery": 45,
+    "mass": 1850,
+    "consumption": 0.18
+  },
+  "Delivery van": {
+    "width": 2.03,
+    "height": 2.45,
+    "mass": 2900,
+    "length": 5.2,
+    "turning_radius": 6.5,
+    "commercial": true,
+    "access_mode": "goods"
+  },
+  "Light commercial vehicle": {
+    "width": 2.1,
+    "height": 2.7,
+    "mass": 3900,
+    "length": 5.8,
+    "turning_radius": 7.0,
+    "commercial": true,
+    "access_mode": "hgv"
+  },
+  "Maruti Suzuki Swift 1.2 petrol 5MT (India)": {
+    "width": 1.735,
+    "height": 1.52,
+    "length": 3.86,
+    "spec_source": "https://www.marutisuzuki.com/content/dam/msil/arena/in/en/assets/cars/swift/document/Swift_SCNG_VerticalBrochure.pdf#page=6",
+    "mass": 1355,
+    "clearance": 0.163,
+    "turning_radius": 4.8
+  }
+}

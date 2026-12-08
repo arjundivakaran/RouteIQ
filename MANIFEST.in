@@ -1,0 +1,19 @@
+include README.md AGENTS.md CHANGELOG.md CONTRIBUTING.md LICENSE-ASRF-MIT.txt LICENSE
+include requirements.txt CITATION.cff SECURITY.md THIRD_PARTY_NOTICES.md
+recursive-include docs *.md *.png *.svg *.txt
+recursive-include tests *.py
+include experiments/benchmark.py experiments/rebuild_datasets.py experiments/render_release_figures.py
+include experiments/results-1.0-rc1.json
+include experiments/data/README.md experiments/data/kochi-overpass.json.gz
+recursive-include .github *.yml
+prune docs/research
+prune .tmp
+prune .venv
+prune build
+prune dist
+exclude docs/MIT_LICENSE_TEMPLATE.txt
+exclude docs/FINAL_PROJECT_REPORT.md docs/FINAL_PROJECT_REPORT.docx
+exclude docs/WORKSPACE_AUDIT.md docs/EXISTING_IMPLEMENTATION_ANALYSIS.md docs/GAP_ANALYSIS.md
+exclude docs/DEVELOPMENT_PLAN.md docs/ENGINEERING_AUDIT.md
+exclude experiments/results.json experiments/results-0.2.0.json
+global-exclude *.py[cod] *.log .env .env.* *.pem *.key *.p12 *.pfx

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>RouteIQ · Route planner</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/dashboard.css">
+<script type="module" src="/assets/dashboard.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/" aria-label="RouteIQ home"><img src="/assets/logo.svg" alt="" width="34" height="34"><strong>RouteIQ</strong></a><span class="tagline">Beyond the shortest path. Intelligence for every journey.</span><nav><a href="/api/datasets" id="api-link">API</a><button id="theme" type="button" aria-label="Toggle color theme">Theme</button></nav></header>
+<main class="workspace">
+<form id="trip" class="panel planner">
+  <div class="heading"><h1>Plan a journey</h1><button id="example" type="button">Sample trip</button></div>
+  <label for="dataset">Road network</label>
+  <select id="dataset"><option value="kochi">Central Kochi, Kerala</option><option value="synthetic">Synthetic EV scenario</option></select>
+  <div class="locations">
+    <div class="endpoint start"><label for="origin">Start</label><input id="origin" placeholder="Road name or latitude, longitude" type="search" autocomplete="off" required aria-describedby="location-help"><div id="origin-options" class="suggestions" aria-label="Start suggestions"></div></div>
+    <div class="endpoint end"><label for="destination">Destination</label><input id="destination" placeholder="Road name or latitude, longitude" type="search" autocomplete="off" required aria-describedby="location-help"><div id="destination-options" class="suggestions" aria-label="Destination suggestions"></div></div>
+    <p id="location-help" class="hint">Choose a suggestion or pick a point on the map. Use advanced settings for node IDs.</p>
+    <div class="button-row"><button type="button" id="swap">Swap</button><button type="button" id="clear">Clear locations</button><button type="button" id="reset">Reset routes</button></div>
+  </div>
+  <label for="vehicle">Vehicle</label><select id="vehicle"></select>
+  <p class="hint" id="vehicle-evidence"></p>
+  <label for="preferred">Routing objective</label><select id="preferred" aria-describedby="objective-help"></select>
+  <p class="hint" id="objective-help"></p>
+  <details class="section"><summary>Comparison objectives <span id="objective-count"></span></summary><div id="profiles"></div></details>
+  <fieldset id="battery" hidden><legend>EV battery</legend><div class="columns">
+    <label>Charge (%)<input id="soc" type="number" step="any" min="0" max="100" value="100" required></label>
+    <label>Reserve (%)<input id="reserve" type="number" step="any" min="0" max="100" value="10" required></label>
+  </div></fieldset>
+  <details class="section"><summary>Custom vehicle settings</summary><div id="overrides" class="columns"></div></details>
+  <details class="section"><summary>Road data and fuel settings</summary>
+    <label for="departure">Local departure</label><input id="departure" type="datetime-local">
+    <p class="hint">Supported schedules use the same departure time throughout the itinerary.</p>
+    <label class="check"><input id="width-only" type="checkbox"> Require mapped road width</label>
+    <label>Fuel price (₹/L)<input id="price" type="number" min=".01" max="1000000" step=".01" value="100" required></label>
+  </details>
+  <details class="section"><summary>Advanced node selection</summary>
+    <div class="columns"><label>Start node ID<input id="origin-raw" autocomplete="off"></label><label>Destination node ID<input id="destination-raw" autocomplete="off"></label></div>
+    <button type="button" id="use-node-ids">Apply node IDs</button>
+  </details>
+  <button class="primary" id="submit" type="submit" disabled>Compare routes</button>
+  <p id="status" role="status" aria-live="polite"></p>
+</form>
+<section class="panel map-panel" aria-labelledby="map-title">
+  <div class="heading map-heading"><div><h2 id="map-title">Road network</h2><p id="map-subtitle" class="hint"></p></div><div class="button-row"><button id="pick-start" type="button" aria-pressed="false">Pick start</button><button id="pick-end" type="button" aria-pressed="false">Pick destination</button></div></div>
+  <div class="map-frame">
+    <canvas id="map" tabindex="0" aria-label="Interactive road map. Drag or use arrow keys to pan. Use plus and minus to zoom. Use the location fields to select endpoints by keyboard."></canvas>
+    <div class="map-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="fit-all" aria-label="Fit all routes or network">Fit all</button></div>
+    <div id="scale" class="scale" aria-label="Map scale"></div>
+  </div>
+  <div id="legend" class="legend" aria-label="Route visibility"></div>
+  <p id="source" class="hint"></p>
+  <details class="section map-info"><summary>Map data and assumptions</summary><p id="data-info"></p><p>RouteIQ __ROUTEIQ_VERSION__ · Experimental routing research. Follow official navigation, posted signs and real-world driving judgment.</p></details>
+</section>
+<aside class="panel results" aria-labelledby="results-title">
+  <div class="heading"><h2 id="results-title">Compare routes</h2><span id="route-count" class="count"></span></div>
+  <div id="results"><p class="empty">Choose two locations, or load a sample trip to explore the available objectives.</p></div>
+</aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RouteIQ API reference</title>
+<link rel="stylesheet" href="/assets/dashboard.css"><link rel="icon" href="/assets/favicon.svg"><script type="module" src="/assets/api-docs.js"></script></head>
+<body>
+<header class="top"><a href="/" class="brand"><img src="/assets/logo.svg" alt="" width="34" height="34">RouteIQ</a><span class="tagline">Local API reference</span><nav><a href="/openapi.json">OpenAPI JSON</a><a href="/swagger">Swagger UI</a></nav></header>
+<main class="api-page">
+<section class="panel"><div class="heading"><h1>API reference</h1><span id="version"></span></div><p>Read-only graph and metadata, local place searches, and computed route comparisons.</p><dl id="endpoints"></dl></section>
+<section class="panel"><h2>Try the synthetic charging journey</h2><label for="example-request">POST /api/routes</label><textarea id="example-request" rows="10">{
+  "dataset": "synthetic",
+  "origin": "A",
+  "destination": "D",
+  "vehicle": "Electric hatchback",
+  "profiles": ["ev-charging", "ev-energy"],
+  "soc": 11.4,
+  "reserve": 10
+}</textarea><button id="send" type="button">Send example</button><pre id="response" aria-live="polite">Response appears here.</pre></section>
+</main></body></html>

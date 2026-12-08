@@ -1,0 +1,7 @@
+# EV intelligence
+
+The steady-speed edge model adds three mechanical work terms: rolling resistance `m g Crr d`, aerodynamic resistance `0.5 × air density × CdA × v² × d`, and grade work `m g Δh`. Surface roughness scales the rolling term. Positive wheel work uses 88% drivetrain efficiency. Negative wheel work can offset battery draw using a 55% recovery factor capped at 25 kW. Regeneration is capped by net braking work after drag and rolling losses. Net edge battery draw cannot become negative in this model.
+
+A nonnegative residual is calibrated to the vehicle's illustrative flat baseline at 40 km/h and scales with distance. Generic rolling coefficient, drag area and air density are assumptions. When elevation is missing, the grade term is zero and coverage is missing. There is no transient speed, accessory-temperature, or regenerative gain model across edges.
+
+EV energy and charging profiles enforce the reserve at every node. For other routes an EV may receive an estimate of arrival charge and whether the reserve would be met. Matching static connectors use the lower of station and vehicle power with 92% charging efficiency. Above 80%, available power is halved to approximate taper. Each stop carries five minutes of overhead. Search samples departure SOC at 10-point increments. The synthetic station illustrates the model and the Kochi dataset contains no verified real infrastructure overlay. See [evaluated data sources](DATA_SOURCES.md).

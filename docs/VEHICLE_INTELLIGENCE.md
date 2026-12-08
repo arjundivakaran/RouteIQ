@@ -1,0 +1,5 @@
+# Vehicle intelligence
+
+Eight generic profiles have illustrative values. The Maruti Suzuki Swift 1.2 petrol 5MT profile uses the Indian manufacturer’s published 3.860 m length, 1.735 m width, 1.520 m height, 0.163 m unladen clearance, 4.8 m minimum turning radius and 1,355 kg gross weight. Actual loaded mass and clearance may differ. The profile's other simulation parameters are generic. Users can override operating dimensions or EV settings. [Maruti Suzuki Swift technical data](https://www.marutisuzuki.com/content/dam/msil/arena/in/en/assets/cars/swift/document/Swift_SCNG_VerticalBrochure.pdf#page=6)
+
+Goods and HGV are distinct routing modes. Test fixtures demonstrate three route choices where measured width and height distinguish a compact car, full-size SUV and delivery van. Where width is missing, the default suitability component is neutral and compatibility remains uncertain. The strict mapped-width option can result in no itinerary in sparse areas. See [road restrictions](ROAD_RESTRICTIONS.md).
